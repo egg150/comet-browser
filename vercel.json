@@ -1,23 +1,9 @@
 {
-  "version": 2,
-  "name": "comet-browser-invite",
-  "builds": [
+  "redirects": [
     {
-      "src": "index.html",
-      "use": "@vercel/static"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/invite",
-      "status": 302,
-      "headers": {
-        "Location": "https://pplx.ai/y789164996170"
-      }
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/$1"
+      "source": "/invite",
+      "destination": "https://pplx.ai/y789164996170",
+      "permanent": false
     }
   ],
   "headers": [
