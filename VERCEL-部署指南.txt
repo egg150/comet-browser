@@ -1,0 +1,345 @@
+═══════════════════════════════════════════════════════
+🚀 COMET BROWSER - VERCEL 部署完整指南
+═══════════════════════════════════════════════════════
+
+✅ Vercel 配置已完成！现在可以部署了
+
+═══════════════════════════════════════════════════════
+
+📦 方式1: 通过 Vercel 网站导入（推荐 - 最简单）
+
+═══════════════════════════════════════════════════════
+
+步骤1: 创建 GitHub 仓库
+
+1. 访问 https://github.com/new
+
+2. 填写信息:
+   Repository name: comet-browser-invite
+   Description: Comet Browser Invitation Landing Page
+   ✅ Public (或 Private)
+   ❌ 不要勾选 "Add README"
+
+3. 点击 "Create repository"
+
+═══════════════════════════════════════════════════════
+
+步骤2: 上传代码到 GitHub
+
+方法A - 使用 GitHub 网页上传:
+--------------------------------
+1. 在刚创建的仓库页面，点击 "uploading an existing file"
+
+2. 打开文件夹: C:\Users\Administrator\comet-deploy
+
+3. 选中所有文件（Ctrl+A）并拖放到 GitHub 页面
+
+4. 在底部输入提交信息: "Initial commit - Comet landing page"
+
+5. 点击 "Commit changes"
+
+
+方法B - 使用 Git 命令行（如果安装了 Git）:
+-----------------------------------------
+打开命令提示符，执行:
+
+cd C:\Users\Administrator\comet-deploy
+git init
+git add .
+git commit -m "Initial commit - Comet landing page"
+git branch -M main
+git remote add origin https://github.com/你的用户名/comet-browser-invite.git
+git push -u origin main
+
+（将 "你的用户名" 替换为您的 GitHub 用户名）
+
+═══════════════════════════════════════════════════════
+
+步骤3: 在 Vercel 导入项目
+
+1. 访问 https://vercel.com/login
+   - 使用 GitHub 账号登录（推荐）
+   - 或使用 Email 登录
+
+2. 进入控制台后，点击 "Add New..." → "Project"
+   或直接访问: https://vercel.com/new
+
+3. 点击 "Import Git Repository"
+
+4. 选择您刚创建的仓库: comet-browser-invite
+   - 如果没看到，点击 "Adjust GitHub App Permissions"
+   - 授权 Vercel 访问您的仓库
+
+5. 配置项目:
+   Project Name: comet-browser-invite (或自定义)
+   Framework Preset: Other
+   Root Directory: ./
+   Build Command: (留空)
+   Output Directory: (留空)
+   Install Command: (留空)
+
+6. 展开 "Environment Variables" (可选)
+   - 如果需要添加环境变量，可以在这里添加
+   - 当前项目不需要
+
+7. 点击 "Deploy" 🚀
+
+8. 等待部署完成（通常 30秒-1分钟）
+
+═══════════════════════════════════════════════════════
+
+✅ 部署成功！
+
+您会看到一个类似这样的 URL:
+https://comet-browser-invite.vercel.app
+
+或
+https://comet-browser-invite-xxxx.vercel.app
+
+═══════════════════════════════════════════════════════
+
+📦 方式2: 使用 Vercel CLI（高级用户）
+
+═══════════════════════════════════════════════════════
+
+步骤1: 安装 Vercel CLI
+-----------------------
+打开命令提示符，执行:
+
+npm install -g vercel
+
+（如果没有安装 Node.js，先从 https://nodejs.org 下载安装）
+
+
+步骤2: 登录 Vercel
+-------------------
+vercel login
+
+
+步骤3: 部署项目
+----------------
+cd C:\Users\Administrator\comet-deploy
+vercel
+
+# 第一次会询问:
+? Set up and deploy "~/comet-deploy"? [Y/n] Y
+? Which scope do you want to deploy to? (选择您的账号)
+? Link to existing project? [y/N] N
+? What's your project's name? comet-browser-invite
+? In which directory is your code located? ./
+
+# 然后执行生产部署:
+vercel --prod
+
+
+步骤4: 查看部署结果
+--------------------
+部署完成后，会显示:
+✅ Production: https://comet-browser-invite.vercel.app
+
+═══════════════════════════════════════════════════════
+
+📦 方式3: 直接拖放（无需 Git）
+
+═══════════════════════════════════════════════════════
+
+⚠️ 注意: Vercel 主要支持 Git 部署
+   但可以通过 CLI 进行直接部署（方式2）
+
+推荐使用方式1（GitHub + Vercel），因为:
+✅ 自动部署：每次更新代码自动重新部署
+✅ 版本控制：可以回滚到任何历史版本
+✅ 预览部署：每个分支自动生成预览 URL
+✅ 团队协作：多人可以协作开发
+
+═══════════════════════════════════════════════════════
+
+🎯 部署后配置
+
+═══════════════════════════════════════════════════════
+
+1️⃣ 自定义域名
+--------------
+在 Vercel 控制台:
+Settings → Domains → Add Domain
+
+输入您的域名，例如: comet.yourdomain.com
+按照提示添加 DNS 记录（自动配置 SSL）
+
+
+2️⃣ 修改项目名称
+-----------------
+Settings → General → Project Name
+可以修改为更短的名称
+
+
+3️⃣ 环境变量（如果需要）
+------------------------
+Settings → Environment Variables
+添加生产/开发/预览环境的变量
+
+
+4️⃣ 查看部署日志
+-----------------
+Deployments → 点击任意部署 → 查看构建日志
+
+
+5️⃣ 自动部署配置
+-----------------
+Settings → Git
+- Production Branch: main (主分支自动部署到生产)
+- Preview Deployments: 其他分支生成预览 URL
+
+═══════════════════════════════════════════════════════
+
+📊 Vercel vs Netlify 对比
+
+═══════════════════════════════════════════════════════
+
+Vercel 优势:
+✅ 更快的全球 CDN（特别是亚洲节点）
+✅ 自动优化图片和资源
+✅ 支持 Edge Functions
+✅ 每个 Pull Request 自动生成预览
+✅ 100GB 免费流量/月
+
+Netlify 优势:
+✅ 支持拖放部署（无需 Git）
+✅ 更简单的配置
+✅ 内置表单处理
+✅ 100GB 免费流量/月
+
+推荐选择:
+- 有 GitHub 经验 → Vercel（更专业）
+- 想简单部署 → Netlify（更简单）
+
+═══════════════════════════════════════════════════════
+
+🔧 常见问题
+
+═══════════════════════════════════════════════════════
+
+Q: 部署失败怎么办？
+A: 检查 Deployments 页面的构建日志
+   常见原因：文件路径错误、权限问题
+
+Q: 如何更新网站内容？
+A: 方式1（Git）：修改代码 → git push → 自动部署
+   方式2（CLI）：修改代码 → vercel --prod
+
+Q: 免费版有限制吗？
+A: 免费版限制：
+   - 100GB 流量/月
+   - 100 次部署/天
+   - 无自定义域名数量限制
+   - 对个人项目完全够用
+
+Q: 如何删除项目？
+A: Settings → General → Delete Project
+
+Q: 支持多个域名吗？
+A: 支持！Settings → Domains 可以添加多个域名
+
+═══════════════════════════════════════════════════════
+
+📋 部署后测试清单
+
+═══════════════════════════════════════════════════════
+
+访问您的 Vercel URL，测试以下功能:
+
+□ 首页正常加载
+□ Hero 区域蓝色占位图显示
+□ Twitter 卡片紫色占位图显示
+□ 语言切换器工作（EN/中文/日本語）
+□ 切换语言后看到绿色提示
+□ 刷新页面保持选择的语言
+□ 所有 CTA 按钮跳转到您的邀请链接
+□ 导航菜单锚点跳转正常
+□ FAQ 手风琴效果工作
+□ 移动端响应式正常
+□ 页面加载速度快
+□ HTTPS 证书正常
+
+═══════════════════════════════════════════════════════
+
+🎁 额外功能
+
+═══════════════════════════════════════════════════════
+
+Vercel 自动提供的功能:
+
+✅ 全球 CDN 加速
+✅ 自动 HTTPS (Let's Encrypt)
+✅ DDoS 防护
+✅ 自动图片优化
+✅ Gzip/Brotli 压缩
+✅ HTTP/2 支持
+✅ 99.99% SLA 可用性
+✅ 实时分析（访问量、性能等）
+
+═══════════════════════════════════════════════════════
+
+📈 SEO 优化（已内置）
+
+═══════════════════════════════════════════════════════
+
+您的网站已包含完整的 SEO 配置:
+
+✅ Meta 标签（标题、描述、关键词）
+✅ Open Graph 标签（社交媒体分享）
+✅ Twitter Cards
+✅ Schema.org 结构化数据
+✅ Sitemap.xml
+✅ Robots.txt
+✅ 语义化 HTML5
+✅ 移动友好设计
+✅ 快速加载速度
+
+部署到 Vercel 后会自动:
+✅ 压缩资源
+✅ 优化图片
+✅ HTTP/2 推送
+✅ 全球 CDN 分发
+
+═══════════════════════════════════════════════════════
+
+🚀 现在开始部署！
+
+═══════════════════════════════════════════════════════
+
+推荐流程:
+
+1. 创建 GitHub 仓库
+   https://github.com/new
+
+2. 上传 comet-deploy 文件夹内容
+
+3. 导入到 Vercel
+   https://vercel.com/new
+
+4. 一键部署！
+
+═══════════════════════════════════════════════════════
+
+📁 项目文件位置: C:\Users\Administrator\comet-deploy
+
+✅ 已包含 vercel.json 配置文件
+✅ 已包含 .vercelignore 文件
+✅ 所有文件准备就绪
+
+═══════════════════════════════════════════════════════
+
+💡 快速提示:
+
+如果您还没有 GitHub 账号:
+1. 访问 https://github.com/join
+2. 免费注册（2分钟）
+3. 验证邮箱
+4. 创建仓库并上传代码
+
+═══════════════════════════════════════════════════════
+
+有任何问题随时问我！祝部署顺利！🎉
+
+═══════════════════════════════════════════════════════

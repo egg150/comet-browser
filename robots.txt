@@ -1,0 +1,79 @@
+# Robots.txt for Comet Landing Page
+# https://yourwebsite.com/robots.txt
+
+# Allow all crawlers
+User-agent: *
+Allow: /
+
+# Disallow crawling of specific paths (if any)
+# Disallow: /admin/
+# Disallow: /private/
+
+# Sitemap location
+Sitemap: https://yourwebsite.com/sitemap.xml
+
+# Crawl-delay (optional - use if needed)
+# Crawl-delay: 1
+
+# Specific rules for different bots
+
+# Google
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+# Google Images
+User-agent: Googlebot-Image
+Allow: /
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 0
+
+# Baidu (for Chinese market)
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 1
+
+# Yandex (for Russian market)
+User-agent: Yandex
+Allow: /
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+
+# Facebook (for link previews)
+User-agent: facebookexternalhit
+Allow: /
+
+# Twitter (for card previews)
+User-agent: Twitterbot
+Allow: /
+
+# LinkedIn (for link previews)
+User-agent: LinkedInBot
+Allow: /
+
+# Block bad bots (optional)
+# User-agent: BadBot
+# Disallow: /
+
+# Disallow AI training crawlers (optional - uncomment if desired)
+# User-agent: GPTBot
+# Disallow: /
+#
+# User-agent: ChatGPT-User
+# Disallow: /
+#
+# User-agent: CCBot
+# Disallow: /
+#
+# User-agent: anthropic-ai
+# Disallow: /
+#
+# User-agent: Claude-Web
+# Disallow: /
+
+# Note: Replace 'yourwebsite.com' with your actual domain name

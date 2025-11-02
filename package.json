@@ -1,0 +1,33 @@
+{
+  "name": "comet-browser-invite",
+  "version": "1.0.0",
+  "description": "Comet Browser Invitation Landing Page - Get FREE Perplexity Pro + AI Browser",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000 || python3 -m http.server 8000 || npx serve .",
+    "dev": "python -m http.server 8000 || python3 -m http.server 8000 || npx serve .",
+    "serve": "npx serve -s . -p 8000",
+    "deploy:netlify": "netlify deploy --prod",
+    "deploy:vercel": "vercel --prod",
+    "init:netlify": "npm install -g netlify-cli",
+    "init:vercel": "npm install -g vercel"
+  },
+  "keywords": [
+    "comet",
+    "browser",
+    "perplexity",
+    "ai",
+    "landing-page",
+    "invite",
+    "referral"
+  ],
+  "author": "Comet Invite Portal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/comet-browser-invite.git"
+  },
+  "homepage": "https://github.com/yourusername/comet-browser-invite#readme",
+  "devDependencies": {},
+  "dependencies": {}
+}
